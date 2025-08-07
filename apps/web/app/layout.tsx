@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google"
-
+import { ClerkProvider } from '@clerk/nextjs'
 import "@workspace/ui/globals.css"
+
 import { Providers } from "@/components/providers"
 
 const fontSans = Geist({
@@ -19,11 +20,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning>
       <body
         className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}
       >
-        <Providers>{children}</Providers>
+        <ClerkProvider>
+          <Providers>{children}</Providers>
+        </ClerkProvider>
       </body>
     </html>
   )
