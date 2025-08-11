@@ -1,14 +1,32 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
 const isPublicRoute = createRouteMatcher([
   '/cadastro(.*)',
   '/entrar(.*)',
 ]);
 
+const isOrgFreeRoute = createRouteMatcher([
+  '/cadastro(.*)',
+  '/entrar(.*)',
+  '/selecao-organizacao(.*)',
+]);
+
 export default clerkMiddleware(async (auth, req) => {
-    if(!isPublicRoute(req)) {
-      await auth.protect();
-    }
+  const { userId, orgId } = await auth();
+
+
+  if (!isPublicRoute(req)) {
+    await auth.protect();
+  }
+
+  if (userId && !orgId && !isOrgFreeRoute(req)) {
+    const searchParams = new URLSearchParams({ redirectUrl: req.url });
+
+    const orgSelection = new URL(`/selecao-organizacao?${searchParams.toString()}`, req.url);
+
+    return NextResponse.redirect(orgSelection);
+  }
 });
 
 export const config = {

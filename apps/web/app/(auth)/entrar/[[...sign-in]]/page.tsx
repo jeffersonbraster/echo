@@ -1,8 +1,8 @@
-import { SignIn } from '@clerk/nextjs'
+import { SignInView } from '@/modules/auth/views/sign-in-view'
 
 const SignInPage = () => {
   return (
-    <SignIn />
+    <SignInView />
   )
 }
 

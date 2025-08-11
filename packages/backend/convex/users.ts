@@ -18,6 +18,14 @@ export const add = mutation({
       throw new Error("Unauthorized");
     }
 
-    return await ctx.db.insert("users", {name: "jeje"});
+    const orgId = user.orgId as string
+
+    if(!orgId) {
+      throw new Error("Organization not found");
+    }
+
+    return await ctx.db.insert("users", {
+      name: "jeje",
+    });
   },
 });
